@@ -23,6 +23,7 @@ function escapeHTML(value) {
 
 function renderGroup(section) {
   const items = section.items.map(renderItem).join("");
+  const image = categoryImages[section.id] || categoryImages["cheesecake-jars"];
   let addon = "";
   if (section.addOn) {
     const a = section.addOn;
@@ -31,11 +32,64 @@ function renderGroup(section) {
       <div class="addon-price">Small pack ${money(a.smallPack)} &nbsp; | &nbsp; Big pack ${money(a.bigPack)}</div>
     </div>`;
   }
-  return `<article class="menu-group" id="${escapeHTML(section.id)}">
-    <h3>${escapeHTML(section.title)}</h3>
-    ${section.subtitle ? `<p class="group-subtitle">${escapeHTML(section.subtitle)}</p>` : ""}
-    ${items}${addon}
+  return `<article class="menu-group${section.id === "cheesecake-jars" ? " menu-group--featured" : ""}" id="${escapeHTML(section.id)}">
+    <img class="menu-group-image" src="https://images.unsplash.com/${image}?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy">
+    <div class="menu-group-content">
+      <h3>${escapeHTML(section.title)}</h3>
+      ${section.subtitle ? `<p class="group-subtitle">${escapeHTML(section.subtitle)}</p>` : ""}
+      ${items}${addon}
+    </div>
   </article>`;
+}
+
+const categoryImages = {
+  "cheesecake-jars": "photo-1488477181946-6428a0291777",
+  "signature-dessert": "photo-1571877227200-a0d98ea607e9",
+  "brownie-indulgence": "photo-1606313564200-e75d5e30476c",
+  "melt-in-mouth": "photo-1571877227200-a0d98ea607e9",
+  "shrikhand-special": "photo-1488477181946-6428a0291777",
+  "premium-special": "photo-1578985545062-69928b1d9587"
+};
+
+function renderHeroGallery(sections) {
+  const gallery = document.querySelector("#hero-gallery");
+  const slides = sections.map((section, index) => {
+    const item = section.items[0];
+    const image = categoryImages[section.id] || categoryImages["cheesecake-jars"];
+    const price = Number.isFinite(item.price)
+      ? money(item.price)
+      : `${money(item.small)} / ${money(item.big)}`;
+    return `<article class="hero-feature-card${index === 0 ? " is-active" : ""}" aria-hidden="${index !== 0}">
+      <img src="https://images.unsplash.com/${image}?auto=format&fit=crop&w=1000&q=85" alt="${escapeHTML(item.name)}"${index === 0 ? "" : " loading=\"lazy\""}>
+      <div class="hero-feature-shade"></div>
+      <div class="hero-feature-copy">
+        <p>${escapeHTML(section.title)}</p>
+        <h2>${escapeHTML(item.name)}</h2>
+        <span>${price}</span>
+      </div>
+      <span class="hero-feature-index">0${index + 1}</span>
+    </article>`;
+  }).join("");
+  gallery.innerHTML = slides;
+  const cards = [...gallery.querySelectorAll(".hero-feature-card")];
+  let activeIndex = 0;
+
+  function showSlide(nextIndex) {
+    activeIndex = (nextIndex + cards.length) % cards.length;
+    cards.forEach((card, index) => {
+      const active = index === activeIndex;
+      card.classList.toggle("is-active", active);
+      card.setAttribute("aria-hidden", String(!active));
+    });
+    document.querySelector("#hero-gallery-count").textContent =
+      `${String(activeIndex + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
+  }
+
+  document.querySelector("#hero-previous").addEventListener("click", () => showSlide(activeIndex - 1));
+  document.querySelector("#hero-next").addEventListener("click", () => showSlide(activeIndex + 1));
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.setInterval(() => showSlide(activeIndex + 1), 4500);
+  }
 }
 
 async function init() {
@@ -47,6 +101,7 @@ async function init() {
     const data = await response.json();
 
     document.querySelector("#menu-catalog").innerHTML = data.sections.map(renderGroup).join("");
+    renderHeroGallery(data.sections);
     document.querySelector("#features").innerHTML = data.features.map((feature, index) =>
       `<article class="promise-card"><span>0${index + 1}</span><p>${escapeHTML(feature)}</p></article>`
     ).join("");
