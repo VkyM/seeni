@@ -33,7 +33,7 @@ function renderGroup(section) {
     </div>`;
   }
   return `<article class="menu-group${section.id === "cheesecake-jars" ? " menu-group--featured" : ""}" id="${escapeHTML(section.id)}">
-    <img class="menu-group-image" src="https://images.unsplash.com/${image}?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy">
+    <img class="menu-group-image" src="https://images.unsplash.com/${image}?auto=format&fit=crop&w=1000&q=90" alt="">
     <div class="menu-group-content">
       <h3>${escapeHTML(section.title)}</h3>
       ${section.subtitle ? `<p class="group-subtitle">${escapeHTML(section.subtitle)}</p>` : ""}
