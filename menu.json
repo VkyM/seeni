@@ -1,0 +1,150 @@
+{
+  "brand": {
+    "name": "Crèmélia Desserts",
+    "tagline": "Crafted with elegance, served with love",
+    "vegetarian": "100% VEG",
+    "phone": "8018341861",
+    "instagram": "@cremeliadesserts",
+    "gstNote": "All items are inclusive of 5% GST."
+  },
+  "sections": [
+    {
+      "id": "cheesecake-jars",
+      "title": "Signature Cheesecake Jars",
+      "subtitle": "(Small tub / Big tub)",
+      "items": [
+        {
+          "name": "Blueberry Cheesecake",
+          "small": 99,
+          "big": 229
+        },
+        {
+          "name": "Mango Cheesecake",
+          "small": 99,
+          "big": 229
+        },
+        {
+          "name": "Strawberry Cheesecake",
+          "small": 99,
+          "big": 229
+        },
+        {
+          "name": "Oreo Cheesecake",
+          "small": 99,
+          "big": 219
+        },
+        {
+          "name": "Chocolate Cheesecake",
+          "small": 99,
+          "big": 229
+        },
+        {
+          "name": "White Chocolate Cheesecake",
+          "small": 99,
+          "big": 229
+        },
+        {
+          "name": "Nutella Cheesecake",
+          "small": 129,
+          "big": 239
+        },
+        {
+          "name": "Biscoff Cheesecake",
+          "small": 129,
+          "big": 239
+        },
+        {
+          "name": "Kitkat Cheesecake",
+          "small": 129,
+          "big": 239
+        },
+        {
+          "name": "Pistachio Cheesecake",
+          "small": 139,
+          "big": 249
+        }
+      ]
+    },
+    {
+      "id": "signature-dessert",
+      "title": "Signature Dessert",
+      "items": [
+        {
+          "name": "Classic Tiramisu",
+          "small": 139,
+          "big": 249,
+          "priceLabel": "Small / Big"
+        }
+      ]
+    },
+    {
+      "id": "brownie-indulgence",
+      "title": "Brownie Indulgence",
+      "items": [
+        {
+          "name": "Classic Brownie",
+          "small": 59,
+          "big": 99,
+          "priceLabel": "Small / Big"
+        }
+      ],
+      "addOn": {
+        "title": "Add-on Toppings",
+        "choices": [
+          "Chocolate",
+          "White Chocolate",
+          "Biscoff",
+          "Pistachio"
+        ],
+        "smallPack": 19,
+        "bigPack": 39
+      }
+    },
+    {
+      "id": "melt-in-mouth",
+      "title": "Melt in Mouth",
+      "items": [
+        {
+          "name": "Chocolava Cake",
+          "price": 79
+        }
+      ]
+    },
+    {
+      "id": "shrikhand-special",
+      "title": "Shrikhand Special",
+      "items": [
+        {
+          "name": "Classic Shrikhand",
+          "small": 49,
+          "big": 109,
+          "priceLabel": "Small / Big"
+        },
+        {
+          "name": "Mix Dryfruit Shrikhand",
+          "small": 69,
+          "big": 149,
+          "priceLabel": "Small / Big"
+        }
+      ]
+    },
+    {
+      "id": "premium-special",
+      "title": "Premium Special",
+      "items": [
+        {
+          "name": "Pistachio Brownie Kunafa Tub",
+          "small": 179,
+          "big": 299,
+          "priceLabel": "Small / Big"
+        }
+      ]
+    }
+  ],
+  "features": [
+    "100% Pure Vegetarian",
+    "No Bake Cheesecakes",
+    "Made in Small Batches",
+    "Premium Ingredients Only"
+  ]
+}
