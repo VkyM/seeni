@@ -43,6 +43,15 @@
     </section>
 
     <section class="menu-section section-pad" id="menu">
+      <div class="print-header">
+        <svg class="print-logo" viewBox="0 0 48 48" role="img" aria-label="Dessert jar logo">
+          <rect x="12" y="7" width="24" height="7" rx="2" fill="#754b35" stroke="#351b16" stroke-width="1.5"/>
+          <path d="M15 14h18v23a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4z" fill="#fffaf2" stroke="#351b16" stroke-width="1.5"/>
+          <path d="M15.8 25c4.5-2 7.5 2 11 0s4-2 5.4-1.6V37a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3z" fill="#b7834e"/>
+          <path d="M16 17h16M17 11h14" fill="none" stroke="#351b16" stroke-width="1.3"/>
+        </svg>
+        <div><strong>Crèmélia Desserts</strong><span>Crafted with elegance, served with love</span></div>
+      </div>
       <div class="section-heading">
         <div><p class="eyebrow">THE GOOD STUFF</p><h2>A menu to <em>savour.</em></h2><p class="muted">Find your new favourite, one delicious layer at a time.</p></div>
         <div class="menu-tools"><span id="menu-status" aria-live="polite">Loading menu…</span><button class="button button-outline" id="print-menu" type="button">Print menu <span>↗</span></button></div>
@@ -51,7 +60,10 @@
         <aside class="menu-aside"><span class="aside-number">01 / MENU</span><p>Made for<br>your <em>sweet</em><br>side.</p><small>Prices and available sizes are shown as listed on our menu.</small></aside>
         <div id="menu-catalog" class="menu-catalog" aria-live="polite"></div>
       </div>
-      <div class="print-footer"><span>Crèmélia Desserts</span><span id="print-gst"></span></div>
+      <div class="print-footer">
+        <div class="print-brand"><strong>Crèmélia Desserts</strong><span id="print-gst"></span></div>
+        <div class="print-social"><span>Instagram <strong id="print-instagram"></strong></span><span>WhatsApp <strong id="print-whatsapp"></strong></span></div>
+      </div>
     </section>
 
     <section class="promise-section section-pad" id="about">
@@ -60,13 +72,7 @@
     </section>
 
     <section class="contact-section section-pad" id="contact">
-      <div class="contact-copy"><p class="eyebrow">LET'S MAKE IT SWEET</p><h2>Have a craving?<br><em>Say hello.</em></h2><p class="muted">For orders, celebrations or a little dessert conversation, send us a note.</p><div class="contact-detail"><span>CALL / WHATSAPP</span><a id="phone-link" href="tel:8018341861">8018341861</a></div><div class="contact-detail"><span>INSTAGRAM</span><a id="instagram-link" href="https://instagram.com/cremeliadesserts" target="_blank" rel="noopener">@cremeliadesserts ↗</a></div></div>
-      <form class="contact-form" id="contact-form">
-        <label for="customer-name">Your name</label><input id="customer-name" name="name" autocomplete="name" required placeholder="How should we call you?">
-        <label for="customer-email">Email address</label><input id="customer-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-        <label for="customer-message">Your message</label><textarea id="customer-message" name="message" rows="4" required placeholder="Tell us what you're craving…"></textarea>
-        <button class="button button-dark" type="submit">Prepare message <span>→</span></button><p class="form-note" id="form-note" aria-live="polite">This opens your email app to send the enquiry.</p>
-      </form>
+      <div class="contact-copy"><p class="eyebrow">LET'S MAKE IT SWEET</p><h2>Have a craving?<br><em>Say hello.</em></h2><p class="muted">For orders, celebrations and dessert updates, connect with us directly.</p><div class="contact-detail"><span>CALL</span><a id="phone-link" href="tel:8018341861">8018341861</a></div><div class="contact-detail"><span>INSTAGRAM</span><a id="instagram-link" href="https://instagram.com/cremeliadesserts" target="_blank" rel="noopener">@cremeliadesserts ↗</a></div><a class="button button-dark contact-whatsapp" id="contact-whatsapp" href="https://wa.me/918018341861" target="_blank" rel="noopener">Chat on WhatsApp <span aria-hidden="true">↗</span></a></div>
     </section>
   </main>
 
@@ -74,5 +80,8 @@
     <div class="footer-main"><a class="wordmark wordmark-light" href="#home">Crèmélia<span>DESSERTS</span></a><p>Crafted with elegance,<br>served with love.</p><div class="footer-links"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">Our promise</a><a href="#contact">Contact</a></div><div class="footer-social"><a id="footer-instagram" href="https://instagram.com/cremeliadesserts" target="_blank" rel="noopener">Instagram ↗</a><a id="footer-whatsapp" href="https://wa.me/918018341861" target="_blank" rel="noopener">WhatsApp ↗</a></div></div>
     <div class="footer-bottom"><span>© <span id="year"></span> Crèmélia Desserts. All rights reserved.</span><span id="footer-gst">All items inclusive of 5% GST.</span><a href="#home">Back to top ↑</a></div>
   </footer>
+  <a class="whatsapp-float" id="whatsapp-float" href="https://wa.me/918018341861" target="_blank" rel="noopener" aria-label="Chat with Crèmélia Desserts on WhatsApp" title="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.5a12.1 12.1 0 0 0-10.4 18.3L4 28l6.5-1.5A12.1 12.1 0 1 0 16 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.2 10.3c.4-.7.8-.8 1.2-.8h.7c.3 0 .6.2.7.6l1 2.3c.1.3.1.6-.1.8l-.8 1c-.2.3-.3.5-.1.8.8 1.3 1.8 2.2 3.1 2.9.3.2.6.1.8-.1l1-1.1c.2-.2.5-.3.8-.1l2.2 1.1c.3.2.5.4.4.7-.1.8-.5 1.5-1.2 2-.7.5-1.5.7-2.4.5-1.4-.3-3.1-1-4.9-2.7-1.7-1.5-2.8-3.2-3.1-4.5-.3-1.2 0-2.6.7-3.4Z" fill="currentColor"/></svg>
+  </a>
 </body>
 </html>

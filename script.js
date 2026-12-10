@@ -108,9 +108,14 @@ async function init() {
 
     document.querySelector("#veg-label").textContent = data.brand.vegetarian;
     document.querySelector("#print-gst").textContent = data.brand.gstNote;
+    document.querySelector("#print-instagram").textContent = data.brand.instagram;
+    document.querySelector("#print-whatsapp").textContent = data.brand.phone;
     document.querySelector("#footer-gst").textContent = data.brand.gstNote;
     document.querySelector("#phone-link").textContent = data.brand.phone;
     document.querySelector("#phone-link").href = `tel:${data.brand.phone.replace(/\D/g, "")}`;
+    const whatsapp = `https://wa.me/91${data.brand.phone.replace(/\D/g, "")}`;
+    document.querySelector("#contact-whatsapp").href = whatsapp;
+    document.querySelector("#whatsapp-float").href = whatsapp;
     document.querySelector("#instagram-link").textContent = data.brand.instagram;
     const insta = `https://instagram.com/${data.brand.instagram.replace(/^@/, "")}`;
     document.querySelector("#instagram-link").href = insta;
@@ -126,21 +131,6 @@ async function init() {
 }
 
 document.querySelector("#print-menu").addEventListener("click", () => window.print());
-
-document.querySelector("#contact-form").addEventListener("submit", event => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const name = form.elements.name.value.trim();
-  const email = form.elements.email.value.trim();
-  const message = form.elements.message.value.trim();
-  const subject = encodeURIComponent(`Dessert enquiry from ${name}`);
-  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-  // Replace with your business email address to enable mailto enquiries.
-  const businessEmail = "hello@cremeliadesserts.example";
-  document.querySelector("#form-note").textContent =
-    "Your email app will open. Update the businessEmail value in script.js to your real email.";
-  window.location.href = `mailto:${businessEmail}?subject=${subject}&body=${body}`;
-});
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 init();
