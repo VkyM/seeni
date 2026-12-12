@@ -104,12 +104,10 @@ h1 em,h2 em,.menu-aside em{font-weight:400;color:var(--caramel)}
  body::before{content:"";position:fixed;inset:-8mm;z-index:9999;border:2pt solid #54283b;outline:1pt solid #b7834e;outline-offset:1.4mm;pointer-events:none}
  .site-header,.hero,.promise-section,.contact-section,.site-footer,.menu-aside,.section-heading .menu-tools,.whatsapp-float{display:none!important}
  .menu-section{padding:0;background:#fff}
- .print-header{display:flex;align-items:center;gap:4mm;margin-bottom:4mm;padding-bottom:3mm;border-bottom:1.2pt solid #8e6947}
- .print-logo{width:14mm;height:14mm;flex:none}
- .print-header strong{display:block;font:600 18pt/1.1 "Playfair Display",Georgia,serif;color:#54283b}
- .print-header span{display:block;margin-top:1mm;font-size:7.5pt;color:#594638}
+ .print-header{display:flex;flex-direction:column;align-items:center;margin-bottom:1mm;padding:0;text-align:center}
+ .print-logo{display:block;width:65mm;height:24mm;object-fit:cover;object-position:center 37%;flex:none}
  .section-heading{display:block;margin:0 0 5mm;text-align:center}
- .section-heading .eyebrow{margin-bottom:1mm;color:#754b35;font-size:7pt}.section-heading h2{font-size:23pt}
+ .section-heading .eyebrow{display:none}.section-heading h2{font-size:23pt}
  .section-heading .muted{display:none}
  .menu-layout{display:block}
  .menu-catalog{display:grid;height:300mm;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,1fr));grid-auto-flow:row;gap:3mm}
@@ -130,10 +128,11 @@ h1 em,h2 em,.menu-aside em{font-weight:400;color:var(--caramel)}
  .menu-group:last-child .menu-group-image{width:29%;mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}
  .addon{width:100%;margin-top:2mm;padding:2mm;background:#f8f0e5;border:1px solid #d6bea0;font-size:8.5pt;font-weight:700}
  .addon .addon-price{margin-top:1mm}
- .print-footer{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3mm;border-top:1.2pt solid #8e6947;margin-top:3mm;padding-top:2mm;font-size:7pt;break-inside:avoid;page-break-inside:avoid}
- .print-brand strong{display:block;font:600 9pt/1.1 "Playfair Display",Georgia,serif;color:#54283b}
- .print-brand span{display:block;margin-top:.5mm;color:#594638}
- .print-social{display:flex;justify-content:flex-end;gap:4mm;flex-wrap:wrap;text-align:right}
- .print-social strong{font-weight:700;color:#54283b}
+ .print-footer{display:grid;grid-template-columns:1fr;justify-items:center;gap:1.5mm;border-top:1.2pt solid #8e6947;margin-top:3mm;padding-top:2mm;font-size:7pt;text-align:center;break-inside:avoid;page-break-inside:avoid}
+ .print-contact{display:flex;justify-content:center;gap:5mm;flex-wrap:wrap}
+ .print-contact>span{display:flex;gap:1mm;white-space:nowrap}
+ .print-contact b{font-size:6pt;letter-spacing:.3pt;color:#754b35}
+ .print-contact strong{font-weight:700;color:#54283b}
+ .print-gst{color:#594638}
  body::after{content:"";position:fixed;inset:-5mm;z-index:9998;border:1pt solid #b7834e;pointer-events:none}
 }

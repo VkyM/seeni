@@ -111,6 +111,7 @@ async function init() {
 
     document.querySelector("#veg-label").textContent = data.brand.vegetarian;
     document.querySelector("#print-gst").textContent = data.brand.gstNote;
+    document.querySelector("#print-phone").textContent = data.brand.phone;
     document.querySelector("#print-instagram").textContent = data.brand.instagram;
     document.querySelector("#print-whatsapp").textContent = data.brand.phone;
     document.querySelector("#footer-gst").textContent = data.brand.gstNote;
@@ -124,6 +125,7 @@ async function init() {
     document.querySelector("#instagram-link").href = insta;
     document.querySelector("#footer-instagram").href = insta;
     document.querySelector("#footer-whatsapp").href = `https://wa.me/91${data.brand.phone.replace(/\D/g, "")}`;
+    document.querySelector("#print-menu").disabled = false;
     status.textContent = `${data.sections.reduce((sum, section) => sum + section.items.length, 0)} menu items`;
   } catch (error) {
     status.textContent = "Could not load menu data";

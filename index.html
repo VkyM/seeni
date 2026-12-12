@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -44,25 +44,23 @@
 
     <section class="menu-section section-pad" id="menu">
       <div class="print-header">
-        <svg class="print-logo" viewBox="0 0 48 48" role="img" aria-label="Dessert jar logo">
-          <rect x="12" y="7" width="24" height="7" rx="2" fill="#754b35" stroke="#351b16" stroke-width="1.5"/>
-          <path d="M15 14h18v23a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4z" fill="#fffaf2" stroke="#351b16" stroke-width="1.5"/>
-          <path d="M15.8 25c4.5-2 7.5 2 11 0s4-2 5.4-1.6V37a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3z" fill="#b7834e"/>
-          <path d="M16 17h16M17 11h14" fill="none" stroke="#351b16" stroke-width="1.3"/>
-        </svg>
-        <div><strong>Crèmélia Desserts</strong><span>Crafted with elegance, served with love</span></div>
+        <img class="print-logo" src="images/logo.png" alt="Crèmélia Desserts">
       </div>
       <div class="section-heading">
         <div><p class="eyebrow">THE GOOD STUFF</p><h2>A menu to <em>savour.</em></h2><p class="muted">Find your new favourite, one delicious layer at a time.</p></div>
-        <div class="menu-tools"><span id="menu-status" aria-live="polite">Loading menu…</span><button class="button button-outline" id="print-menu" type="button">Print menu <span>↗</span></button></div>
+        <div class="menu-tools"><span id="menu-status" aria-live="polite">Loading menu…</span><button class="button button-outline" id="print-menu" type="button" disabled>Print menu <span>↗</span></button></div>
       </div>
       <div class="menu-layout">
         <aside class="menu-aside"><span class="aside-number">01 / MENU</span><p>Made for<br>your <em>sweet</em><br>side.</p><small>Prices and available sizes are shown as listed on our menu.</small></aside>
         <div id="menu-catalog" class="menu-catalog" aria-live="polite"></div>
       </div>
       <div class="print-footer">
-        <div class="print-brand"><strong>Crèmélia Desserts</strong><span id="print-gst"></span></div>
-        <div class="print-social"><span>Instagram <strong id="print-instagram"></strong></span><span>WhatsApp <strong id="print-whatsapp"></strong></span></div>
+        <div class="print-contact">
+          <span><b>CALL</b><strong id="print-phone"></strong></span>
+          <span><b>INSTAGRAM</b><strong id="print-instagram"></strong></span>
+          <span><b>WHATSAPP</b><strong id="print-whatsapp"></strong></span>
+        </div>
+        <div class="print-gst" id="print-gst"></div>
       </div>
     </section>
 
