@@ -99,7 +99,7 @@ async function init() {
   const status = document.querySelector("#menu-status");
   try {
     // Fetch works when served through a local web server or hosted website.
-    const response = await fetch("menu.json");
+    const response = await fetch(`menu.json?v=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) throw new Error(`Menu request failed (${response.status})`);
     const data = await response.json();
 
