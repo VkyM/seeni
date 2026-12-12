@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage Crèmélia Desserts menu categories, items, prices and images.">
+  <title>Menu editor | Crèmélia Desserts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="menu-editor.css">
+  <script src="menu-editor.js" defer></script>
+</head>
+<body>
+  <header class="editor-header">
+    <a class="wordmark" href="index.html">Crèmélia<span>DESSERTS</span></a>
+    <a class="back-link" href="index.html">View storefront <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="editor-main">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">MENU MANAGEMENT</p>
+        <h1>Make it <em>yours.</em></h1>
+        <p class="intro">Manage categories, products, prices and photos in one place.</p>
+      </div>
+      <div class="connection-panel">
+        <button class="button button-dark" id="open-folder" type="button">Open website folder</button>
+        <label class="import-button" for="import-menu">Or import menu.json</label>
+        <input id="import-menu" type="file" accept="application/json,.json" hidden>
+        <p class="folder-note">Open the site folder to save menu.json and photos in <code>images/</code>.</p>
+        <p id="save-status" role="status" aria-live="polite">Open the website folder to start editing.</p>
+      </div>
+    </div>
+
+    <div class="editor-toolbar">
+      <span id="menu-summary">No menu loaded</span>
+      <button class="button button-dark" id="save-menu" type="button" disabled>Save changes</button>
+    </div>
+
+    <section class="editor-section" aria-labelledby="categories-heading">
+      <div class="section-title"><span>01</span><div><h2 id="categories-heading">Menu categories</h2><p>Manage category details, menu items, prices and photos.</p></div><button class="button button-outline" id="add-category" type="button" disabled>+ Add category</button></div>
+      <div id="sections-list" class="sections-list"><div class="empty-state">Open the website folder or import menu.json to view categories.</div></div>
+    </section>
+
+    <div class="bottom-actions"><span>Changes update <code>menu.json</code>; uploaded photos remain separate files in <code>images/</code>.</span><button class="button button-dark" id="save-menu-bottom" type="button" disabled>Save changes</button></div>
+  </main>
+</body>
+</html>

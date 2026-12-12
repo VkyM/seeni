@@ -23,7 +23,7 @@ function escapeHTML(value) {
 
 function renderGroup(section) {
   const items = section.items.map(renderItem).join("");
-  const image = categoryImages[section.id] || categoryImages["cheesecake-jars"];
+  const image = section.image || `https://images.unsplash.com/${categoryImages[section.id] || categoryImages["cheesecake-jars"]}?auto=format&fit=crop&w=1000&q=90`;
   let addon = "";
   if (section.addOn) {
     const a = section.addOn;
@@ -33,7 +33,7 @@ function renderGroup(section) {
     </div>`;
   }
   return `<article class="menu-group${section.id === "cheesecake-jars" ? " menu-group--featured" : ""}" id="${escapeHTML(section.id)}">
-    <img class="menu-group-image" src="https://images.unsplash.com/${image}?auto=format&fit=crop&w=1000&q=90" alt="">
+    <img class="menu-group-image" src="${escapeHTML(image)}" alt="">
     <div class="menu-group-content">
       <h3>${escapeHTML(section.title)}</h3>
       ${section.subtitle ? `<p class="group-subtitle">${escapeHTML(section.subtitle)}</p>` : ""}
@@ -53,14 +53,15 @@ const categoryImages = {
 
 function renderHeroGallery(sections) {
   const gallery = document.querySelector("#hero-gallery");
-  const slides = sections.map((section, index) => {
+  const gallerySections = sections.filter(section => section.items.length);
+  const slides = gallerySections.map((section, index) => {
     const item = section.items[0];
-    const image = categoryImages[section.id] || categoryImages["cheesecake-jars"];
+    const image = section.image || `https://images.unsplash.com/${categoryImages[section.id] || categoryImages["cheesecake-jars"]}?auto=format&fit=crop&w=1000&q=85`;
     const price = Number.isFinite(item.price)
       ? money(item.price)
       : `${money(item.small)} / ${money(item.big)}`;
     return `<article class="hero-feature-card${index === 0 ? " is-active" : ""}" aria-hidden="${index !== 0}">
-      <img src="https://images.unsplash.com/${image}?auto=format&fit=crop&w=1000&q=85" alt="${escapeHTML(item.name)}"${index === 0 ? "" : " loading=\"lazy\""}>
+      <img src="${escapeHTML(image)}" alt="${escapeHTML(item.name)}"${index === 0 ? "" : " loading=\"lazy\""}>
       <div class="hero-feature-shade"></div>
       <div class="hero-feature-copy">
         <p>${escapeHTML(section.title)}</p>
@@ -71,6 +72,7 @@ function renderHeroGallery(sections) {
     </article>`;
   }).join("");
   gallery.innerHTML = slides;
+  if (!gallerySections.length) return;
   const cards = [...gallery.querySelectorAll(".hero-feature-card")];
   let activeIndex = 0;
 
@@ -87,6 +89,7 @@ function renderHeroGallery(sections) {
 
   document.querySelector("#hero-previous").addEventListener("click", () => showSlide(activeIndex - 1));
   document.querySelector("#hero-next").addEventListener("click", () => showSlide(activeIndex + 1));
+  showSlide(0);
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     window.setInterval(() => showSlide(activeIndex + 1), 4500);
   }
