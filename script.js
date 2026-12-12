@@ -1,5 +1,6 @@
 // Menu is data-driven: edit menu.json to add, remove, or update items.
 const money = value => `₹${Number(value).toLocaleString("en-IN")}`;
+let menuData = null;
 
 function priceMarkup(item) {
   if (Number.isFinite(item.price)) return money(item.price);
@@ -95,6 +96,104 @@ function renderHeroGallery(sections) {
   }
 }
 
+function initializeOrderDialog(sections) {
+  const dialog = document.querySelector("#order-dialog");
+  const form = document.querySelector("#order-form");
+  const productSelect = document.querySelector("#order-product");
+  const sizeFieldset = document.querySelector("#order-sizes");
+  const singlePrice = document.querySelector("#order-single-price");
+  const quantityInput = document.querySelector("#order-quantity");
+  const totalLabel = document.querySelector("#order-total");
+
+  sections.forEach((section, sectionIndex) => {
+    if (!section.items.length) return;
+    const group = document.createElement("optgroup");
+    group.label = section.title;
+    section.items.forEach((item, itemIndex) => {
+      const option = document.createElement("option");
+      option.value = `${sectionIndex}:${itemIndex}`;
+      option.textContent = item.name;
+      group.append(option);
+    });
+    productSelect.append(group);
+  });
+
+  function getSelection() {
+    const [sectionIndex, itemIndex] = productSelect.value.split(":").map(Number);
+    const section = sections[sectionIndex];
+    return { section, item: section?.items[itemIndex] };
+  }
+
+  function updateOrderPrice() {
+    const { section, item } = getSelection();
+    if (!item) return;
+    const hasSizes = !Number.isFinite(item.price);
+    sizeFieldset.hidden = !hasSizes;
+    singlePrice.hidden = hasSizes;
+
+    let size = "Single";
+    let unitPrice = item.price;
+    if (hasSizes) {
+      const sizeChoice = form.elements["order-size"].value;
+      const smallPrice = document.querySelector("#small-price");
+      const bigPrice = document.querySelector("#big-price");
+      smallPrice.textContent = money(item.small);
+      bigPrice.textContent = money(item.big);
+      size = sizeChoice === "big" ? "Big" : "Small";
+      unitPrice = sizeChoice === "big" ? item.big : item.small;
+    } else {
+      singlePrice.textContent = `Single size · ${money(unitPrice)}`;
+    }
+
+    const quantity = Math.max(1, Math.floor(Number(quantityInput.value) || 1));
+    totalLabel.textContent = `Total: ${money(unitPrice * quantity)}`;
+    return { section, item, size, unitPrice, quantity };
+  }
+
+  productSelect.addEventListener("change", () => {
+    form.elements["order-size"].value = "small";
+    updateOrderPrice();
+  });
+  form.elements["order-size"].forEach(input => input.addEventListener("change", updateOrderPrice));
+  quantityInput.addEventListener("input", updateOrderPrice);
+
+  document.querySelectorAll("#contact-whatsapp, #footer-whatsapp, #whatsapp-float").forEach(button => {
+    button.addEventListener("click", event => {
+      if (!menuData || !productSelect.options.length) return;
+      event.preventDefault();
+      updateOrderPrice();
+      dialog.showModal();
+    });
+  });
+
+  document.querySelector("#order-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const order = updateOrderPrice();
+    const message = [
+      "Hello, I would like to place an order:",
+      `Item: ${order.item.name}`,
+      `Category: ${order.section.title}`,
+      `Size: ${order.size}`,
+      `Quantity: ${order.quantity}`,
+      `Unit price: ${money(order.unitPrice)}`,
+      `Total: ${money(order.unitPrice * order.quantity)}`
+    ].join("\n");
+    const digits = menuData.brand.phone.replace(/\D/g, "");
+    const number = digits.startsWith("91") ? digits : `91${digits}`;
+    const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    dialog.close();
+  });
+
+  productSelect.value = productSelect.options[0]?.value || "";
+  updateOrderPrice();
+}
+
 async function init() {
   const status = document.querySelector("#menu-status");
   try {
@@ -102,6 +201,8 @@ async function init() {
     const response = await fetch(`menu.json?v=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) throw new Error(`Menu request failed (${response.status})`);
     const data = await response.json();
+    menuData = data;
+    initializeOrderDialog(data.sections);
 
     document.querySelector("#menu-catalog").innerHTML = data.sections.map(renderGroup).join("");
     renderHeroGallery(data.sections);

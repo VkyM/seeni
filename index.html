@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=2">
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -78,7 +78,32 @@
     <div class="footer-main"><a class="wordmark wordmark-light" href="#home">Crèmélia<span>DESSERTS</span></a><p>Crafted with elegance,<br>served with love.</p><div class="footer-links"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">Our promise</a><a href="#contact">Contact</a><a href="menu-editor.html">Menu editor</a></div><div class="footer-social"><a id="footer-instagram" href="https://instagram.com/cremeliadesserts" target="_blank" rel="noopener">Instagram ↗</a><a id="footer-whatsapp" href="https://wa.me/918018341861" target="_blank" rel="noopener">WhatsApp ↗</a></div></div>
     <div class="footer-bottom"><span>© <span id="year"></span> Crèmélia Desserts. All rights reserved.</span><span id="footer-gst">All items inclusive of 5% GST.</span><a href="#home">Back to top ↑</a></div>
   </footer>
+  <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+    <form class="order-form" id="order-form">
+      <div class="order-dialog-heading">
+        <div><p class="eyebrow">A LITTLE SOMETHING SWEET</p><h2 id="order-dialog-title">Place an order</h2></div>
+        <button class="order-close" id="order-close" type="button">Close</button>
+      </div>
+      <label class="order-field" for="order-product">Choose from the menu
+        <select id="order-product" required></select>
+      </label>
+      <div class="order-options">
+        <fieldset class="order-sizes" id="order-sizes">
+          <legend>Size</legend>
+          <label class="order-size-option"><input type="radio" name="order-size" value="small" checked><span>Small <strong id="small-price"></strong></span></label>
+          <label class="order-size-option"><input type="radio" name="order-size" value="big"><span>Big <strong id="big-price"></strong></span></label>
+        </fieldset>
+        <p class="order-single-price" id="order-single-price" hidden></p>
+        <label class="order-field order-quantity" for="order-quantity">Quantity
+          <input id="order-quantity" type="number" min="1" step="1" value="1" required>
+        </label>
+      </div>
+      <p class="order-total" id="order-total" aria-live="polite"></p>
+      <button class="button button-dark order-submit" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
   <a class="whatsapp-float" id="whatsapp-float" href="https://wa.me/918018341861" target="_blank" rel="noopener" aria-label="Chat with Crèmélia Desserts on WhatsApp" title="Chat on WhatsApp">
+    <span class="whatsapp-order-label" aria-hidden="true">Order</span>
     <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.5a12.1 12.1 0 0 0-10.4 18.3L4 28l6.5-1.5A12.1 12.1 0 1 0 16 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.2 10.3c.4-.7.8-.8 1.2-.8h.7c.3 0 .6.2.7.6l1 2.3c.1.3.1.6-.1.8l-.8 1c-.2.3-.3.5-.1.8.8 1.3 1.8 2.2 3.1 2.9.3.2.6.1.8-.1l1-1.1c.2-.2.5-.3.8-.1l2.2 1.1c.3.2.5.4.4.7-.1.8-.5 1.5-1.2 2-.7.5-1.5.7-2.4.5-1.4-.3-3.1-1-4.9-2.7-1.7-1.5-2.8-3.2-3.1-4.5-.3-1.2 0-2.6.7-3.4Z" fill="currentColor"/></svg>
   </a>
 </body>
