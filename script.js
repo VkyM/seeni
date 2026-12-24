@@ -215,9 +215,9 @@ async function init() {
     document.querySelector("#instagram-link").href = insta;
     document.querySelector("#footer-instagram").href = insta;
     document.querySelector("#footer-whatsapp").href = whatsapp;
-    status.textContent = `Local menu.json · ${data.sections.reduce((sum, section) => sum + section.items.length, 0)} items`;
+    if (status) status.textContent = `Local menu.json · ${data.sections.reduce((sum, section) => sum + section.items.length, 0)} items`;
   } catch (error) {
-    status.textContent = "Local menu data unavailable";
+    if (status) status.textContent = "Local menu data unavailable";
     console.error(error);
   }
 }
