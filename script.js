@@ -2,54 +2,17 @@
 const money = value => `₹${Number(value).toLocaleString("en-IN")}`;
 let menuData = null;
 
-function priceMarkup(item) {
-  if (Number.isFinite(item.price)) return money(item.price);
-  const small = money(item.small);
-  const big = money(item.big);
-  return `${small} <span aria-hidden="true">/</span> ${big}<small>${item.priceLabel || "Small / Big"}</small>`;
-}
-
-function renderItem(item) {
-  return `<div class="menu-item">
-    <span class="item-name">${escapeHTML(item.name)}</span>
-    <span class="item-prices">${priceMarkup(item)}</span>
-  </div>`;
-}
-
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[char]));
 }
 
-function renderGroup(section) {
-  const items = section.items.map(renderItem).join("");
-  const image = section.image || `https://images.unsplash.com/${categoryImages[section.id] || categoryImages["cheesecake-jars"]}?auto=format&fit=crop&w=1000&q=90`;
-  let addon = "";
-  if (section.addOn) {
-    const a = section.addOn;
-    addon = `<div class="addon"><strong>${escapeHTML(a.title)}</strong>
-      ${a.choices.map(escapeHTML).join(" · ")}
-      <div class="addon-price">Small pack ${money(a.smallPack)} &nbsp; | &nbsp; Big pack ${money(a.bigPack)}</div>
-    </div>`;
-  }
-  return `<article class="menu-group${section.id === "cheesecake-jars" ? " menu-group--featured" : ""}" id="${escapeHTML(section.id)}">
-    <img class="menu-group-image" src="${escapeHTML(image)}" alt="">
-    <div class="menu-group-content">
-      <h3>${escapeHTML(section.title)}</h3>
-      ${section.subtitle ? `<p class="group-subtitle">${escapeHTML(section.subtitle)}</p>` : ""}
-      ${items}${addon}
-    </div>
-  </article>`;
-}
-
 const categoryImages = {
-  "cheesecake-jars": "photo-1488477181946-6428a0291777",
-  "signature-dessert": "photo-1571877227200-a0d98ea607e9",
+  "signature-cheesecake-jars": "photo-1533134242443-d4fd215305ad",
   "brownie-indulgence": "photo-1606313564200-e75d5e30476c",
-  "melt-in-mouth": "photo-1571877227200-a0d98ea607e9",
-  "shrikhand-special": "photo-1488477181946-6428a0291777",
-  "premium-special": "photo-1578985545062-69928b1d9587"
+  "waffle-special": "photo-1567620832903-9fc6debc209f",
+  "shrikhand-and-celebration-cakes": "photo-1551024506-0bccd828d307"
 };
 
 function renderHeroGallery(sections) {
@@ -142,7 +105,7 @@ function initializeOrderDialog(sections) {
       size = sizeChoice === "big" ? "Big" : "Small";
       unitPrice = sizeChoice === "big" ? item.big : item.small;
     } else {
-      singlePrice.textContent = `Single size · ${money(unitPrice)}`;
+      singlePrice.textContent = `${item.sizeLabel || "Single size"} · ${money(unitPrice)}`;
     }
 
     const quantity = Math.max(1, Math.floor(Number(quantityInput.value) || 1));
@@ -197,46 +160,83 @@ function initializeOrderDialog(sections) {
 async function init() {
   const status = document.querySelector("#menu-status");
   try {
-    // Fetch works when served through a local web server or hosted website.
     const response = await fetch(`menu.json?v=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) throw new Error(`Menu request failed (${response.status})`);
-    const data = await response.json();
+    const menu = await response.json();
+    const restaurant = menu.restaurant || {};
+    const sections = menu.categories.map(category => ({
+      id: category.name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+      title: category.name,
+      subtitle: category.description,
+      image: category.image,
+      items: category.items.map(item => ({
+        name: item.name,
+        description: item.description,
+        ...(Number.isFinite(item.bigPrice)
+          ? { small: item.smallPrice, big: item.bigPrice }
+          : { price: item.smallPrice, sizeLabel: "Small" })
+      }))
+    }));
+    const data = {
+      brand: {
+        name: restaurant.name || "Crèmelia Desserts",
+        vegetarian: "100% VEG",
+        phone: restaurant.phone || "8018341861",
+        instagram: restaurant.instagram || "@cremeliadesserts",
+        gstNote: restaurant.gstNote || "All items are inclusive of 5% GST."
+      },
+      sections,
+      features: menu.features || [
+        "100% Pure Vegetarian",
+        "No Bake Cheesecakes",
+        "Made in Small Batches",
+        "Premium Ingredients Only"
+      ]
+    };
     menuData = data;
     initializeOrderDialog(data.sections);
 
-    document.querySelector("#menu-catalog").innerHTML = data.sections.map(renderGroup).join("");
     renderHeroGallery(data.sections);
     document.querySelector("#features").innerHTML = data.features.map((feature, index) =>
       `<article class="promise-card"><span>0${index + 1}</span><p>${escapeHTML(feature)}</p></article>`
     ).join("");
 
     document.querySelector("#veg-label").textContent = data.brand.vegetarian;
-    document.querySelector("#print-gst").textContent = data.brand.gstNote;
-    document.querySelector("#print-phone").textContent = data.brand.phone;
-    document.querySelector("#print-instagram").textContent = data.brand.instagram;
-    document.querySelector("#print-whatsapp").textContent = data.brand.phone;
     document.querySelector("#footer-gst").textContent = data.brand.gstNote;
     document.querySelector("#phone-link").textContent = data.brand.phone;
-    document.querySelector("#phone-link").href = `tel:${data.brand.phone.replace(/\D/g, "")}`;
-    const whatsapp = `https://wa.me/91${data.brand.phone.replace(/\D/g, "")}`;
+    const phoneDigits = data.brand.phone.replace(/\D/g, "");
+    const whatsappNumber = phoneDigits.startsWith("91") ? phoneDigits : `91${phoneDigits}`;
+    document.querySelector("#phone-link").href = `tel:${phoneDigits}`;
+    const whatsapp = `https://wa.me/${whatsappNumber}`;
     document.querySelector("#contact-whatsapp").href = whatsapp;
     document.querySelector("#whatsapp-float").href = whatsapp;
     document.querySelector("#instagram-link").textContent = data.brand.instagram;
     const insta = `https://instagram.com/${data.brand.instagram.replace(/^@/, "")}`;
     document.querySelector("#instagram-link").href = insta;
     document.querySelector("#footer-instagram").href = insta;
-    document.querySelector("#footer-whatsapp").href = `https://wa.me/91${data.brand.phone.replace(/\D/g, "")}`;
-    document.querySelector("#print-menu").disabled = false;
-    status.textContent = `${data.sections.reduce((sum, section) => sum + section.items.length, 0)} menu items`;
+    document.querySelector("#footer-whatsapp").href = whatsapp;
+    status.textContent = `Local menu.json · ${data.sections.reduce((sum, section) => sum + section.items.length, 0)} items`;
   } catch (error) {
-    status.textContent = "Could not load menu data";
-    document.querySelector("#menu-catalog").innerHTML =
-      `<p class="load-error">Menu data could not be loaded. Run this site through a local web server and ensure menu.json is beside index.html.</p>`;
+    status.textContent = "Local menu data unavailable";
     console.error(error);
   }
 }
 
-document.querySelector("#print-menu").addEventListener("click", () => window.print());
+const menuFrame = document.querySelector("#menu-frame");
+function fitMenuFrame() {
+  requestAnimationFrame(() => {
+    try {
+      const contentHeight = menuFrame.contentDocument.body.scrollHeight;
+      if (contentHeight) menuFrame.style.height = `${contentHeight}px`;
+    } catch {
+      // Cross-origin embeds use the responsive CSS height.
+    }
+  });
+}
+
+menuFrame.addEventListener("load", fitMenuFrame);
+window.addEventListener("resize", fitMenuFrame);
+fitMenuFrame();
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 init();
